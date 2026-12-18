@@ -1,0 +1,14 @@
+/*
+!/.gitignore
+!/.vercelignore
+!/README.md
+!/Preview.jpg
+!/vercel.json
+!/web/
+.env*
+**/.env*
+**/node_modules/
+**/.DS_Store
+**/.vercel/
+**/*.log
+**/*~

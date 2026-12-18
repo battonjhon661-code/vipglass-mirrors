@@ -1,0 +1,9 @@
+source/
+LOCAL.md
+Preview.jpg
+README.md
+.env*
+**/.env*
+**/.DS_Store
+**/node_modules
+**/*.log

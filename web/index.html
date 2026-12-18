@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Зеркала на заказ в Москве — VIP Glass</title>
+  <meta name="description" content="Выберите зеркало по форме, размерам и отделке. Примерьте его на фотографии своей комнаты и подготовьте заявку на расчёт.">
+  <meta name="theme-color" content="#f6f7fa">
+  <link rel="icon" href="media/mark.webp">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-cyrillic-wght-normal.woff2">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/gcyrillic.woff">
+  <link rel="preload" as="image" href="media/prism-0.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="inside.css">
+  <link rel="stylesheet" href="fit.css">
+  <link rel="stylesheet" href="materials.css">
+  <script type="module" src="hero.js"></script>
+  <script type="module" src="page.js"></script>
+  <script defer src="inside.js"></script>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+  <symbol id="logoMark" viewBox="11 35 324 142"><path fill="currentColor" stroke="none" d="M23 37L85 37L84 40L69 40Q57 40 62 51L108 151Q111 157 117 157L131.5 157L185 43Q188 37 194 37L299 37L297 40L239 40Q233 40 230 46L198 114L218 157Q220 162 228 162L268 162Q274 162 277 156L290 128Q296 116 281 116L268 116L270 113L325 113Q337 113 332 125L311 171Q309 176 305 176L189 176Q185 176 183 171L177 159L171 171Q169 176 165 176L80 176Q75 176 72 170L15 51Q10 37 23 37Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="2.4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5 20 12 6 20.5Z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-drag" viewBox="0 0 32 24"><path d="M2 12h28M9 5l-7 7 7 7M23 5l7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+</defs></svg>
+<header id="site-header">
+ <a href="#top" class="brand" aria-label="VIP Glass — в начало"><svg><use href="#logoMark"/></svg>VIP Glass</a>
+ <nav id="nav" aria-label="Разделы страницы">
+  <a href="#catalog">Каталог</a><a href="#portfolio">Портфолио</a><a href="#try">Примерочная</a><a href="#inside">Устройство</a><a href="#materials">Материалы</a>
+  <a class="mobile-link" href="#process">Производство</a><a class="mobile-link" href="#faq">Вопросы</a><a class="mobile-link" href="#contacts">Контакты</a>
+ </nav>
+ <div class="top-actions">
+  <a href="#quote" class="project-link">Мой проект</a>
+  <a href="#quote" class="action dark">Обсудить проект<svg class="ne"><use href="#i-arrow"/></svg></a>
+  <button id="nav-toggle" class="circle" aria-controls="nav" aria-expanded="false" aria-label="Меню"><svg><use href="#i-mobile"/></svg></button>
+ </div>
+</header>
+<main>
+ <section id="top" aria-labelledby="headline">
+  <div class="opening">
+   <div class="studio">
+    <h1 id="headline"><span>Зеркала</span> <em class="pen">на заказ</em></h1>
+    <div class="static-render"><img src="media/prism-0.webp" fetchpriority="high" alt=""></div>
+    <video id="water" aria-hidden="true" muted playsinline loop preload="none" src="media/lake.webm"></video>
+    <canvas id="prism" aria-hidden="true"></canvas>
+    <div class="lead">
+      <p>Изготовим по вашим размерам.<br>От замера до монтажа в Москве.</p>
+      <div class="actions">
+       <a class="action primary" href="#quote">Рассчитать стоимость <svg class="se"><use href="#i-arrow"/></svg></a>
+       <a class="action glass" href="#try">Примерить <svg class="ne"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <button id="drag" aria-label="Потяните или нажмите, чтобы сменить форму зеркала"><svg><use href="#i-drag"/></svg></button>
+    <div class="rail">
+     <div class="form-buttons" role="group" aria-label="Форма зеркала">
+      <button data-form="wave" aria-label="Волна" aria-pressed="true"><svg viewBox="0 0 32 32"><path d="M22 2C28 2 29 7 26 13S28 22 22 27C18 31 1 32 6 21S5 14 9 9Q14 3 22 2Z"/></svg></button>
+      <button data-form="round" aria-label="Круг" aria-pressed="false"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/></svg></button>
+      <button data-form="arch" aria-label="Арка" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M5 29V14a11 11 0 0 1 22 0v15Z"/></svg></button>
+      <span id="form-name" aria-live="polite">Волна</span>
+     </div>
+     <a class="cue" href="#catalog"><svg class="south"><use href="#i-arrow"/></svg>Листайте вниз</a>
+     <div class="slide-controls">
+      <button class="circle" id="pause" aria-label="Приостановить анимацию"><svg><use href="#i-pause"/></svg></button>
+      <button class="circle" id="prev" aria-label="Предыдущая форма"><svg class="west"><use href="#i-arrow"/></svg></button>
+      <span id="sequence"><b>01</b><i></i>03</span>
+      <button class="circle" id="next" aria-label="Следующая форма"><svg><use href="#i-arrow"/></svg></button>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <section id="catalog" class="wrap">
+  <div class="heading-row"><h2 class="heading">Каталог <em class="pen">зеркал</em></h2>
+  <a href="#try" class="ink-link">Собрать своё зеркало <svg class="se"><use href="#i-arrow"/></svg></a></div>
+  <div id="types"></div>
+ </section>
+ <section id="portfolio" class="wrap">
+   <div class="heading-row"><h2 class="heading">Портфолио</h2><p class="subtle">Визуализации зеркал в интерьере</p></div>
+   <div id="rooms" role="group" aria-label="Фильтр по помещению"></div>
+   <div class="gallery">
+    <button id="project-image" aria-label="Увеличить изображение"><span class="circle"><svg><use href="#i-expand"/></svg></span></button>
+    <div class="spec">
+     <div class="switcher"><span id="project-number"></span><button class="circle" id="project-prev" aria-label="Предыдущий проект"><svg class="west"><use href="#i-arrow"/></svg></button><button class="circle" id="project-next" aria-label="Следующий проект"><svg><use href="#i-arrow"/></svg></button></div>
+     <div id="portfolio-description" aria-live="polite"></div>
+     <div class="spec-bottom"><button class="ink-link" id="project-apply">Примерить похожее <svg class="se"><use href="#i-arrow"/></svg></button>
+      <div id="filmstrip" role="group" aria-label="Другие проекты"></div>
+     </div>
+    </div>
+   </div>
+ </section>
+ <section id="try"></section>
+<section id="inside" class="inside block" aria-labelledby="insideTitle">
+  <div class="inside-stage">
+    <div class="inside-window">
+      <div class="inside-camera">
+        <video id="insideFilm" muted loop playsinline preload="metadata" poster="media/inside.jpg" src="media/inside.webm" aria-hidden="true"></video>
+        <svg class="inside-lines" viewBox="0 0 1600 900" aria-hidden="true">
+          <g><line x1="212" y1="188"/><circle r="5"/></g>
+          <g><line x1="503" y1="799"/><circle r="5"/></g>
+          <g><line x1="808" y1="186"/><circle r="5"/></g>
+        </svg>
+        <div class="inside-points" role="group" aria-label="Детали на схеме">
+          <button aria-pressed="true" aria-label="Показать зеркальное полотно" aria-controls="insidePane0">01</button>
+          <button aria-pressed="false" aria-label="Показать световой контур" aria-controls="insidePane1">02</button>
+          <button aria-pressed="false" aria-label="Показать крепление" aria-controls="insidePane2">03</button>
+        </div>
+      </div>
+      <div class="inside-controls" role="group" aria-label="Сборка зеркала">
+        <button id="insideSwitch" aria-controls="insideFilm">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5Z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5"/></svg>
+          <span>Собрать зеркало</span>
+        </button>
+        <button id="insideLoop" aria-controls="insideFilm" aria-label="Пауза анимации устройства">
+          <svg aria-hidden="true"><use href="#i-pause"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="inside-info show">
+      <p class="inside-kicker">Устройство зеркала</p>
+      <h2 id="insideTitle">Что <em>внутри?</em></h2>
+      <div class="inside-items" role="group" aria-label="Детали зеркала">
+        <button aria-expanded="true" aria-controls="insidePane0"><small>01</small>Зеркальное полотно<i aria-hidden="true"></i></button>
+        <div class="inside-pane" id="insidePane0"><p>Край шлифуем и полируем. Если нужен блик по контуру, сделаем фацет — скошенную грань, которая ловит свет.</p></div>
+        <button aria-expanded="false" aria-controls="insidePane1"><small>02</small>Световой контур<i aria-hidden="true"></i></button>
+        <div class="inside-pane" id="insidePane1" aria-hidden="true"><p>Светодиодная лента за полотном освещает стену. По краю появляется мягкий ореол, и зеркало словно парит в воздухе.</p></div>
+        <button aria-expanded="false" aria-controls="insidePane2"><small>03</small>Крепление<i aria-hidden="true"></i></button>
+        <div class="inside-pane" id="insidePane2" aria-hidden="true"><p>Крепление подберём с учётом материала стены и веса зеркала. На чертеже отметим точки крепления и вывод питания.</p></div>
+      </div>
+      <a class="inside-next" href="#try">В примерочную <svg class="south" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+ <section id="materials"></section>
+ <section id="process" class="wrap">
+  <h2 class="heading">От замера <em class="pen">до монтажа</em></h2>
+  <div class="workshop">
+   <div class="work-film">
+    <video id="work-video" playsinline muted loop preload="none" poster="media/cut.jpg" src="media/cut.webm"></video>
+    <div><span>Мастерская VIP Glass</span><button class="circle" id="work-pause" aria-label="Приостановить видео"><svg><use href="#i-pause"/></svg></button></div>
+   </div>
+   <ol id="steps">
+    <li><h3>Замер</h3><p>Проверяем размеры ниши, материал стены и расположение выводов под подсветку.</p></li>
+    <li><h3>Чертёж и сроки</h3><p>Фиксируем контур, отделку и точки крепления. Согласуем смету и дату готовности до запуска в работу.</p></li>
+    <li><h3>Изготовление</h3><p>Вырезаем полотно, обрабатываем край, собираем профиль и проверяем подсветку.</p></li>
+    <li><h3>Доставка и монтаж</h3><p>Защищаем кромки при перевозке, поднимаем зеркало на этаж и устанавливаем по чертежу.</p></li>
+    <li><h3>Гарантия</h3><p>Вместе проверяем крепление, отражение и свет. Срок и условия гарантии на изделие и монтаж указываем в договоре.</p></li>
+   </ol>
+  </div>
+ </section>
+ <section id="faq" class="wrap">
+  <div><h2 class="heading">Частые<br><em class="pen">вопросы</em></h2><a class="ink-link" href="#contacts">Задать свой вопрос <svg class="se"><use href="#i-arrow"/></svg></a></div>
+  <div class="answers">
+   <details open><summary>От чего зависит стоимость зеркала?</summary><p>Учитываем размеры и форму полотна, оттенок, обработку края, профиль, электрику и способ крепления. Для предварительного расчёта достаточно примерных размеров и фотографии места установки.</p></details>
+   <details><summary>Когда приедет замерщик и сколько ждать заказ?</summary><p>При согласовании заявки предложим время выезда. Точный срок изготовления назовём после выбора комплектации и проверки наличия профиля и электрики. Если ремонт привязан к дате, укажите её в заявке.</p></details>
+   <details><summary>Можно ли сделать зеркало по моему эскизу?</summary><p>Да. Прикрепите к заявке рисунок с размерами или фотографию образца. Перед раскроем согласуем с вами чертёж и радиусы изгибов.</p></details>
+   <details><summary>Что выбрать для ванной?</summary><p>Для влажного помещения подберём влагостойкое полотно и подходящие компоненты подсветки. Покажите на фото раковину, смеситель и место вывода питания.</p></details>
+   <details><summary>Чем отличается фацет от полировки?</summary><p>Полировка делает торец гладким. Фацет добавляет по периметру скошенную полосу, которая преломляет свет и зрительно выделяет края зеркала.</p></details>
+   <details><summary>Можно ли заказать зеркало без монтажа?</summary><p>Напишите в комментарии, что нужна только доставка. Уточним размеры проёмов и лифта и рассчитаем перевозку с подъёмом отдельно.</p></details>
+  </div>
+ </section>
+ <section id="quote" class="wrap">
+  <div class="brief">
+   <h2 class="heading">Заявка <em class="pen">на расчёт</em></h2>
+   <div id="review"></div>
+   <a class="ink-link" href="#try">Изменить параметры <svg class="north"><use href="#i-arrow"/></svg></a>
+  </div>
+  <form id="request">
+   <div class="fields">
+    <label>Имя<input name="person" required maxlength="70" autocomplete="name" placeholder="Как к вам обращаться"></label>
+    <label>Телефон или почта<input name="contact" required maxlength="150" autocomplete="off" placeholder="+7 или email"></label>
+   </div>
+   <label>Комментарий<textarea name="message" rows="2" maxlength="1800" placeholder="Где будет зеркало, когда нужен монтаж"></textarea></label>
+   <label class="picker"><input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.pdf,.dwg,.dxf,.webp,.heic,.avif"><svg><use href="#i-upload"/></svg><span>Приложить чертёж или фото<small>JPG, PNG, WebP, HEIC, AVIF, PDF, DWG, DXF · до 25 МБ всего</small></span></label>
+   <ul id="file-list"></ul>
+   <label class="agree"><input type="checkbox" id="include-fit">Добавить изображение из примерочной</label>
+   <button type="submit" class="action primary">Подготовить заявку <svg class="south"><use href="#i-arrow"/></svg></button>
+   <p class="fine">Скачайте архив с параметрами и файлами, затем отправьте его мастеру в MAX. До отправки данные остаются на вашем устройстве.</p>
+   <div id="notice" role="status"></div>
+  </form>
+ </section>
+</main>
+<footer id="contacts">
+ <div class="contact">
+  <a class="brand" href="#top"><svg><use href="#logoMark"/></svg>VIP Glass</a>
+  <address>г. Москва<br><a href="tel:+74959990099">+7 (495) 999-00-99</a><br><a class="ink-link" href="https://max.ru/u/f9LHodD0cOKTn4PQ9z5ERTyoGrq0Ddn74JO4IACOB6oEzDpbF2Yc5gl6AOI" rel="noopener" target="_blank">Написать в MAX <svg class="ne"><use href="#i-arrow"/></svg></a></address>
+ </div>
+ <div><h3>Зеркала</h3><nav id="footer-catalog"></nav></div>
+ <div><h3>Разделы</h3><nav><a href="#portfolio">Портфолио</a><a href="#try">Примерочная</a><a href="#inside">Устройство</a><a href="#materials">Материалы</a><a href="#process">Этапы работы</a><a href="#faq">Частые вопросы</a><a href="#quote">Расчёт стоимости</a></nav></div>
+ <a href="#top" class="circle" aria-label="Вернуться наверх"><svg class="north"><use href="#i-arrow"/></svg></a>
+ <div class="copyright">© VIP Glass <span>Зеркала на заказ</span></div>
+</footer>
+<dialog id="detail"><button class="circle dismiss" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button><div id="detail-content"></div></dialog>
+</body></html>
