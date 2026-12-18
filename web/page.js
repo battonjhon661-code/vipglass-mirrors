@@ -8,13 +8,13 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const arrow='<svg class="ne" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const photo=key=>'photos/mirror-'+key+'.webp';
 const types=[
-  ['plain','frameless-arch','Выберите форму и размеры зеркала. Край можно отполировать или сделать фацет — скошенную грань, которая ловит свет.',{shape:'arch',width:700,height:1700,frame:'none'}],
-  ['lit','backlit-round','Подсветка за полотном даёт рассеянный свет на стене. Лицевая световая полоса удобна для макияжа и бритья.',{shape:'round',width:900,light:'warm',frame:'none'}],
-  ['metal','brass-round','Тонкий металлический профиль подчёркивает силуэт. Выберите хром, латунь или графит в тон фурнитуре и смесителю.',{shape:'round',width:1000,frame:'gold'}],
-  ['panel','panel-bevel','Собираем панно из отдельных зеркальных плиток. По эскизу согласуем размер секций, раскладку и ширину фацета.',{shape:'rect',width:2100,height:2100,frame:'none',edge:'bevel'}],
-  ['wall','wall','Облицуем зеркалами стену, нишу, дверь или колонну. Продумаем раскрой, стыки, подъём и крепление.',{shape:'rect',width:1800,height:2400,frame:'none'}]
+  ['plain','Выберите форму и размеры зеркала. Край можно отполировать или сделать фацет — скошенную грань, которая ловит свет.',{shape:'wave',width:1050,height:1100,frame:'none'}],
+  ['lit','Подсветка за полотном даёт рассеянный свет на стене. Лицевая световая полоса удобна для макияжа и бритья.',{shape:'round',width:900,light:'warm',frame:'none'}],
+  ['metal','Тонкий металлический профиль подчёркивает силуэт. Выберите хром, латунь или графит в тон фурнитуре и смесителю.',{shape:'round',width:1000,frame:'gold'}],
+  ['panel','Собираем панно из отдельных зеркальных плиток. По эскизу согласуем размер секций, раскладку и ширину фацета.',{shape:'rect',width:2100,height:2100,frame:'none',edge:'bevel'}],
+  ['wall','Облицуем зеркалами стену, нишу, дверь или колонну. Продумаем раскрой, стыки, подъём и крепление.',{shape:'rect',width:1800,height:2400,frame:'none'}]
 ];
-const products=types.map(([id,img,description,options])=>({id,title:categories[id],img,description,config:{...defaults,kind:categories[id],...options}}));
+const products=types.map(([id,description,options])=>({id,title:categories[id],img:'catalog-'+id,description,config:{...defaults,kind:categories[id],...options}}));
 const presets=Object.fromEntries(products.map(item=>[item.id,item.config]));
 const examples=[
   ['Гостиная','Янтарное панно','decorative-bronze','panel',{width:1800,height:1200,tint:'bronze',edge:'polish'},'Четыре состаренных полотна над консолью. Тёплая патина перекликается с цветом дерева.'],
@@ -24,7 +24,7 @@ const examples=[
   ['Ванная','Лунный свет','front-light','lit',{width:850,light:'day'},'Узкое световое кольцо оставляет свободной основную часть зеркала над раковиной.'],
   ['Гостиная','Ритм отражений','panel-geometric','panel',{width:2300,height:1250,edge:'polish'},'Круглые и арочные фрагменты образуют одну композицию над длинной консолью.'],
   ['Прихожая','Мягкий контур','freeform','plain',{shape:'wave',width:1050,height:1000},'Плавная форма поддерживает изгиб вазы, а открытый край не утяжеляет стену.'],
-  ['Гардеробная','В полный рост','frameless-arch','plain',{width:760,height:1860},'Арочное полотно без рамы рядом с открытыми секциями гардероба.']
+  ['Гардеробная','В полный рост','frameless-arch','plain',{shape:'arch',width:760,height:1860},'Арочное полотно без рамы рядом с открытыми секциями гардероба.']
 ].map(([room,title,img,id,options,text])=>({room,title,img,text,setup:{...presets[id],...options,example:room+' — '+title}}));
 function goToFit(setup){
   update(setup);
@@ -70,11 +70,14 @@ function openType(i){
   panel.querySelector('.ink-link').onclick=()=>{dialog.close();update(item.config);location.hash='quote'};
   dialog.showModal();
 }
-for (const [i,{img,title}] of products.entries()){
+for (const [i,{id,img,title}] of products.entries()){
   const tile=document.createElement('button');
   tile.className='type';
+  tile.dataset.category=id;
   tile.setAttribute('aria-haspopup','dialog');
-  tile.innerHTML=`<figure><img loading="lazy" decoding="async" src="${photo(img)}" alt=""></figure><span>${title} ${arrow}</span>`;
+  const label=id==='metal' ? title : title.replace(' ',' <br>');
+  tile.innerHTML=`<img loading="lazy" decoding="async" src="${photo(img)}" alt="">
+    <span class="type-name">${label}</span><span class="type-arrow" aria-hidden="true">${arrow}</span>`;
   tile.onclick=()=>openType(i);
   $('#types').append(tile);
   const link=document.createElement('a');
