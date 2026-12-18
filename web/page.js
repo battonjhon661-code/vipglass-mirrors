@@ -1,4 +1,4 @@
-import {labels,config,defaults,update,sizes} from './config.js';
+import {categories,defaults,update,labels} from './config.js';
 import {initFit} from './fit.js';
 import {initMaterials} from './materials.js';
 import {initRequest} from './request.js';
@@ -8,26 +8,24 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const arrow='<svg class="ne" aria-hidden="true"><use href="#i-arrow"/></svg>';
 const photo=key=>'photos/mirror-'+key+'.webp';
 const types=[
-  ['С подсветкой','backlit-round','Подсветка за полотном даёт рассеянный свет на стене. Лицевая световая полоса удобна для макияжа и бритья.',{shape:'round',width:900,light:'warm',frame:'none'}],
-  ['В раме','brass-round','Тонкий профиль обводит силуэт. Выберите хром, латунь или графит в тон фурнитуре и смесителю.',{shape:'round',width:1000,frame:'gold'}],
-  ['Без рамы','frameless-arch','Открытый край оставим гладким или добавим фацет. Для ниши изготовим полотно с учётом зазоров по периметру.',{shape:'arch',width:700,height:1700,frame:'none'}],
-  ['Панно','panel-bevel','Собираем стену из отдельных зеркальных плиток. По эскизу согласуем размер секций, раскладку и ширину фацета.',{shape:'rect',width:2100,height:2100,frame:'none',edge:'bevel'}],
-  ['Декоративные','freeform','Повторим плавную линию с вашего эскиза. Оттенок отражения и профиль можно подобрать в примерочной.',{shape:'wave',width:920,height:980,frame:'none'}],
-  ['Архитектурные','wall','Зеркальные стены и облицовка для ниш, дверей и колонн. Продумываем раскрой, стыки, подъём и крепление.',{shape:'rect',width:1800,height:2400,frame:'none'}],
-  ['Поворотные','pivot','Полотно на оси поворачивается к свету. При замере проверим свободное пространство и подберём опору под вес зеркала.',{shape:'capsule',width:680,height:1600}],
-  ['Smart-зеркала','smart','Обсудим сенсорное управление, регулировку света и обогрев от запотевания. Отметьте нужные функции в комментарии к заявке.',{shape:'rect',width:1150,height:850,light:'day',frame:'none'}]
+  ['plain','frameless-arch','Выберите форму и размеры зеркала. Край можно отполировать или сделать фацет — скошенную грань, которая ловит свет.',{shape:'arch',width:700,height:1700,frame:'none'}],
+  ['lit','backlit-round','Подсветка за полотном даёт рассеянный свет на стене. Лицевая световая полоса удобна для макияжа и бритья.',{shape:'round',width:900,light:'warm',frame:'none'}],
+  ['metal','brass-round','Тонкий металлический профиль подчёркивает силуэт. Выберите хром, латунь или графит в тон фурнитуре и смесителю.',{shape:'round',width:1000,frame:'gold'}],
+  ['panel','panel-bevel','Собираем панно из отдельных зеркальных плиток. По эскизу согласуем размер секций, раскладку и ширину фацета.',{shape:'rect',width:2100,height:2100,frame:'none',edge:'bevel'}],
+  ['wall','wall','Облицуем зеркалами стену, нишу, дверь или колонну. Продумаем раскрой, стыки, подъём и крепление.',{shape:'rect',width:1800,height:2400,frame:'none'}]
 ];
-const products=types.map(([title,img,description,options])=>({title,img,description,config:{...defaults,kind:title,...options}}));
+const products=types.map(([id,img,description,options])=>({id,title:categories[id],img,description,config:{...defaults,kind:categories[id],...options}}));
+const presets=Object.fromEntries(products.map(item=>[item.id,item.config]));
 const examples=[
-  ['Гостиная','Янтарное панно','decorative-bronze',3,{width:1800,height:1200,tint:'bronze',edge:'polish'},'Четыре состаренных полотна над консолью. Тёплая патина перекликается с цветом дерева.'],
-  ['Ванная','Контур света','combined-light',0,{shape:'rect',width:1400,height:850,light:'warm'},'Встроенная световая полоса освещает лицо, а второй контур даёт тёплый ореол на стене.'],
-  ['Прихожая','Тонкая линия','metal-rect',1,{shape:'rect',width:720,height:1300,frame:'black'},'Узкий графитовый профиль выделяет отражение на фоне матовой стены.'],
-  ['Гардеробная','До потолка','door',5,{width:870,height:2380,tint:'clear'},'Зеркальная дверь скрывает полки и сохраняет цельную линию встроенного шкафа.'],
-  ['Ванная','Лунный свет','front-light',0,{width:850,light:'day'},'Узкое световое кольцо оставляет свободной основную часть зеркала над раковиной.'],
-  ['Гостиная','Ритм отражений','panel-geometric',3,{width:2300,height:1250,edge:'polish'},'Круглые и арочные фрагменты образуют одну композицию над длинной консолью.'],
-  ['Прихожая','Мягкий контур','freeform',4,{width:1050,height:1000},'Плавная форма поддерживает изгиб вазы, а открытый край не утяжеляет стену.'],
-  ['Гардеробная','В полный рост','frameless-arch',2,{width:760,height:1860},'Арочное полотно без рамы рядом с открытыми секциями гардероба.']
-].map(([room,title,img,i,options,text])=>({room,title,img,text,setup:{...products[i].config,...options,example:room+' — '+title}}));
+  ['Гостиная','Янтарное панно','decorative-bronze','panel',{width:1800,height:1200,tint:'bronze',edge:'polish'},'Четыре состаренных полотна над консолью. Тёплая патина перекликается с цветом дерева.'],
+  ['Ванная','Контур света','combined-light','lit',{shape:'rect',width:1400,height:850,light:'warm'},'Встроенная световая полоса освещает лицо, а второй контур даёт тёплый ореол на стене.'],
+  ['Прихожая','Тонкая линия','metal-rect','metal',{shape:'rect',width:720,height:1300,frame:'black'},'Узкий графитовый профиль выделяет отражение на фоне матовой стены.'],
+  ['Гардеробная','До потолка','door','wall',{width:870,height:2380,tint:'clear'},'Зеркальная дверь скрывает полки и сохраняет цельную линию встроенного шкафа.'],
+  ['Ванная','Лунный свет','front-light','lit',{width:850,light:'day'},'Узкое световое кольцо оставляет свободной основную часть зеркала над раковиной.'],
+  ['Гостиная','Ритм отражений','panel-geometric','panel',{width:2300,height:1250,edge:'polish'},'Круглые и арочные фрагменты образуют одну композицию над длинной консолью.'],
+  ['Прихожая','Мягкий контур','freeform','plain',{shape:'wave',width:1050,height:1000},'Плавная форма поддерживает изгиб вазы, а открытый край не утяжеляет стену.'],
+  ['Гардеробная','В полный рост','frameless-arch','plain',{width:760,height:1860},'Арочное полотно без рамы рядом с открытыми секциями гардероба.']
+].map(([room,title,img,id,options,text])=>({room,title,img,text,setup:{...presets[id],...options,example:room+' — '+title}}));
 function goToFit(setup){
   update(setup);
   if (location.hash!=='#try') location.hash='try';

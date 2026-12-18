@@ -1,5 +1,5 @@
 import {makePrism} from './lens.js';
-import {config, update, labels} from './config.js';
+import {config, update, labels, defaults} from './config.js';
 
 const $=s=>document.querySelector(s), hero=$('#top'), stage=$('.studio'), canvas=$('#prism'), still=$('.static-render img');
 const lake=$('#water'), grip=$('#drag'), pause=$('#pause');
@@ -24,7 +24,7 @@ function choose(i,apply=true){
   $('#sequence').style.setProperty('--pos',i);
   if(apply){
     const shape=shapes[i],height=shape==='round'?config.width:(config.shape==='round'?Math.round(config.width*1.35):config.height);
-    update({shape,height,kind:'Зеркало на заказ',example:''});
+    update({shape,height,kind:defaults.kind,example:''});
   }
   sync();
 }

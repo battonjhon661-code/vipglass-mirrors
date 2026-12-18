@@ -5,7 +5,18 @@ export const labels = {
   tint: {clear:'Осветлённое', silver:'Серебро', bronze:'Бронза', graphite:'Графит'},
   edge: {polish:'Полировка', bevel:'Фацет'}
 };
-export const defaults = {shape:'wave',width:800,height:1100,frame:'chrome',light:'none',tint:'silver',edge:'polish',kind:'Зеркало на заказ',example:''};
+export const categories = {
+  plain:'Зеркала',
+  lit:'Зеркала с подсветкой',
+  metal:'Зеркала в металлической раме',
+  panel:'Зеркальные панно',
+  wall:'Зеркальная облицовка'
+};
+const legacyKinds = new Map([
+  ['С подсветкой',categories.lit],['В раме',categories.metal],
+  ['Панно',categories.panel],['Архитектурные',categories.wall]
+]);
+export const defaults = {shape:'wave',width:800,height:1100,frame:'chrome',light:'none',tint:'silver',edge:'polish',kind:categories.plain,example:''};
 export const config = {...defaults};
 const key='vip-glass-mirrors-01';
 export function update(patch) {
@@ -17,11 +28,16 @@ export function update(patch) {
     } else if (Object.hasOwn(labels,k) && Object.hasOwn(labels[k],v)) config[k]=v;
     else if ((k==='kind'||k==='example') && typeof v==='string') config[k]=v.slice(0,100);
   }
-  // A preset is a starting point. Keep the final order consistent with its options.
-  if(config.kind==='Без рамы' && config.frame!=='none') config.kind='В раме';
-  if(config.kind==='В раме' && config.frame==='none') config.kind='Без рамы';
-  if(config.kind==='С подсветкой' && config.light==='none')
-    config.kind=config.frame==='none'?'Без рамы':'В раме';
+  if(!Object.values(categories).includes(config.kind))
+    config.kind=legacyKinds.get(config.kind) || categories.plain;
+  if(config.kind===categories.lit && config.light==='none')
+    config.kind=config.frame==='none'?categories.plain:categories.metal;
+  if(config.kind===categories.metal && config.frame==='none')
+    config.kind=config.light==='none'?categories.plain:categories.lit;
+  if(config.kind===categories.plain && !('kind' in patch)){
+    if(config.light!=='none')config.kind=categories.lit;
+    else if('frame' in patch && config.frame!=='none')config.kind=categories.metal;
+  }
   if(config.shape==='round'){
     if('height' in patch && !('width' in patch))config.width=config.height;
     config.height=config.width;
